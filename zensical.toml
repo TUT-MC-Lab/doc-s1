@@ -1,12 +1,12 @@
 [project]
-site_url = "https://panda-is-cat.github.io/doc_mcs1/"
+site_url = "https://TUT-MC-Lab.github.io/doc-s1/"
 site_name = "MC 模组服模组指南"
 site_description = "MC 模组服务器（Minecraft 1.21.1 · NeoForge）知识库：玩家向模组指南（用法、命令、键位、玩法路线）+ 顶栏 🛠 按钮原地切换的运维/维护视角（配置、备份、排错、部署）。"
 site_author = "MC 模组服"
 copyright = "© 2026 MC 模组服 · 基于 <a href=\"https://zensical.org\">Zensical</a> 构建，文档内容以服务器安装的模组版本为准"
 
-repo_url = "https://github.com/Panda-is-cat/doc_mcs1"
-repo_name = "Panda-is-cat/doc_mcs1"
+repo_url = "https://github.com/TUT-MC-Lab/doc-s1"
+repo_name = "TUT-MC-Lab/doc-s1"
 edit_uri = "edit/main/docs/"
 
 nav = [
@@ -118,7 +118,7 @@ toggle.name = "切换到跟随系统"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/Panda-is-cat/doc_mcs1"
+link = "https://github.com/TUT-MC-Lab/doc-s1"
 
 [project.markdown_extensions]
 abbr = {}
