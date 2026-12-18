@@ -1,0 +1,28 @@
+{#-
+  Contributors ranked by contribution, rendered at the end of the page
+  right before the comment section (see partials/content.html).
+-#}
+{% set authors = git_info["page_authors"] if git_info and git_info["page_authors"] else [] %}
+{% if authors %}
+<aside class="doc-contributors-block" aria-label="页面贡献者（按贡献度降序）">
+  <span class="doc-contributors-block__label">
+    <span class="doc-contributors-block__icon">{% include ".icons/material/account-group-outline.svg" %}</span>
+    贡献者
+  </span>
+  <nav class="doc-contributors">
+    {% for author in authors %}
+    <span class="doc-contributor" tabindex="0">
+      <span class="doc-contributor__avatar">{{ author.name[:1] | upper }}</span>
+      <span class="doc-contributor__name">{{ author.name }}</span>
+      <span class="doc-contributor__card" role="tooltip">
+        <span class="doc-contributor__card-title">#{{ loop.index }} {{ author.name }}</span>
+        <span>本页贡献：{{ author.contribution }}（{{ author.lines }} 行）</span>
+        {% if author.contribution_all_pages %}
+        <span>全站贡献：{{ author.contribution_all_pages }}</span>
+        {% endif %}
+      </span>
+    </span>
+    {% endfor %}
+  </nav>
+</aside>
+{% endif %}

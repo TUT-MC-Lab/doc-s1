@@ -1,0 +1,55 @@
+{#-
+  Page metadata panel: status, last updated (linked to the file history),
+  tags, and contributors ranked by contribution.
+  Rendered by partials/content.html; data comes from front matter plus the
+  git-revision-date-localized and git-authors plugins.
+-#}
+{% set meta = page.meta if page.meta else {} %}
+{% set status = meta.doc_status %}
+{% set status_labels = config.extra.doc_status if config.extra.doc_status else {} %}
+{% set status_label = status_labels[status] if status and status in status_labels else status %}
+{# 使用插件的纯文本日期，避免插件 HTML 中的 title 与链接 title 形成两个气泡 #}
+{% set updated = meta.git_revision_date_localized_raw_date or meta.git_revision_date_localized or meta.last_verified %}
+{% set history_url = page.edit_url | replace("/edit/", "/commits/") if page.edit_url else "" %}
+{% set hide_tags = meta.hide and "tags" in meta.hide %}
+
+<div class="doc-meta">
+  {% if status or updated %}
+  <div class="doc-meta__row">
+    {% if status %}
+    <span class="doc-meta__item doc-meta__status" data-status="{{ status }}">
+      <span class="doc-meta__icon">
+        {% if status == "verified" %}{% include ".icons/material/check-decagram-outline.svg" %}
+        {% elif status == "needs-review" %}{% include ".icons/material/progress-clock.svg" %}
+        {% elif status == "outdated" %}{% include ".icons/material/alert-circle-outline.svg" %}
+        {% elif status == "archived" %}{% include ".icons/material/archive-outline.svg" %}
+        {% else %}{% include ".icons/material/pencil-outline.svg" %}{% endif %}
+      </span>
+      <span class="doc-meta__label">状态</span>
+      <span class="doc-meta__value">{{ status_label }}</span>
+    </span>
+    {% endif %}
+    {% if updated %}
+    <span class="doc-meta__item">
+      <span class="doc-meta__icon">{% include ".icons/material/clock-edit-outline.svg" %}</span>
+      <span class="doc-meta__label">更新于</span>
+      {% if history_url %}
+      <a class="doc-meta__value doc-meta__link" href="{{ history_url }}" title="查看本页提交历史">{{ updated }}</a>
+      {% else %}
+      <span class="doc-meta__value">{{ updated }}</span>
+      {% endif %}
+    </span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if tags and not hide_tags %}
+  <div class="doc-meta__row">
+    <span class="doc-meta__item">
+      <span class="doc-meta__icon">{% include ".icons/material/tag-outline.svg" %}</span>
+      <span class="doc-meta__label">标签</span>
+    </span>
+    {% include "partials/tags.html" %}
+  </div>
+  {% endif %}
+</div>

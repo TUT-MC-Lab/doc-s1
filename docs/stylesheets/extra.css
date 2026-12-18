@@ -26,8 +26,7 @@
 /* 信息卡片（必装 / 可选 等标签） */
 .md-typeset .tag-required,
 .md-typeset .tag-optional,
-.md-typeset .tag-server,
-.md-typeset .tag-ops {
+.md-typeset .tag-server {
   display: inline-block;
   padding: 0.05em 0.55em;
   border-radius: 1em;
@@ -38,86 +37,291 @@
 }
 
 .md-typeset .tag-required {
-  background: rgba(76, 175, 80, 0.18);
-  color: #2e7d32;
-  border: 1px solid rgba(76, 175, 80, 0.45);
-}
-
-.md-typeset .tag-optional {
-  background: rgba(255, 193, 7, 0.16);
-  color: #8a6d1a;
-  border: 1px solid rgba(255, 193, 7, 0.5);
-}
-
-.md-typeset .tag-server {
   background: rgba(33, 150, 243, 0.14);
   color: #1565c0;
   border: 1px solid rgba(33, 150, 243, 0.4);
 }
 
-.md-typeset .tag-ops {
-  background: rgba(255, 152, 0, 0.16);
-  color: #b45309;
-  border: 1px solid rgba(255, 152, 0, 0.45);
+.md-typeset .tag-optional {
+  background: rgba(76, 175, 80, 0.18);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.45);
+}
+
+.md-typeset .tag-server {
+  background: rgba(156, 39, 176, 0.14);
+  color: #6a1b9a;
+  border: 1px solid rgba(156, 39, 176, 0.4);
 }
 
 [data-md-color-scheme="slate"] .md-typeset .tag-required {
-  color: #81c784;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .tag-optional {
-  color: #ffd54f;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .tag-server {
   color: #64b5f6;
 }
 
-[data-md-color-scheme="slate"] .md-typeset .tag-ops {
-  color: #ffb74d;
+[data-md-color-scheme="slate"] .md-typeset .tag-optional {
+  color: #81c784;
 }
 
-/* ============ 运维模式（双视角内容块） ============ */
+[data-md-color-scheme="slate"] .md-typeset .tag-server {
+  color: #ce93d8;
+}
 
-/* 默认显示玩家版；开启运维模式后隐藏玩家版、显示运维版 */
-.ops-only {
+/* 更新日志标题里的日期 / 版本标签（手动写 span，如：
+   <span class="time">2026-12-16</span> <span class="ver">0.1测试版</span>） */
+.md-typeset .time,
+.md-typeset .ver {
+  display: inline-block;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color--lightest);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.md-typeset .time + .ver {
+  margin-left: 0.35rem;
+}
+
+/* ============ 页面元信息面板（标题下）+ 页尾贡献者 ============ */
+.doc-meta {
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-radius: 0.35rem;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.doc-meta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+}
+
+.doc-meta__row + .doc-meta__row {
+  margin-top: 0.2rem;
+}
+
+.doc-meta__item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.doc-meta__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.doc-meta__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.doc-meta__label {
+  color: var(--md-default-fg-color--light);
+}
+
+.doc-meta__value {
+  color: var(--md-default-fg-color);
+  font-weight: 500;
+}
+
+.doc-meta__link {
+  text-decoration: underline;
+  text-decoration-color: var(--md-default-fg-color--light);
+  text-underline-offset: 0.15em;
+}
+
+.doc-meta__link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.doc-meta__status[data-status="verified"] .doc-meta__icon,
+.doc-meta__status[data-status="verified"] .doc-meta__value {
+  color: #2e7d32;
+}
+
+.doc-meta__status[data-status="needs-review"] .doc-meta__icon,
+.doc-meta__status[data-status="needs-review"] .doc-meta__value {
+  color: #a15c00;
+}
+
+.doc-meta__status[data-status="draft"] .doc-meta__icon,
+.doc-meta__status[data-status="draft"] .doc-meta__value {
+  color: #1565c0;
+}
+
+.doc-meta__status[data-status="outdated"] .doc-meta__icon,
+.doc-meta__status[data-status="outdated"] .doc-meta__value {
+  color: #c62828;
+}
+
+.doc-meta__status[data-status="archived"] .doc-meta__icon,
+.doc-meta__status[data-status="archived"] .doc-meta__value {
+  color: #616161;
+}
+
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="verified"] .doc-meta__icon,
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="verified"] .doc-meta__value {
+  color: #81c784;
+}
+
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="needs-review"] .doc-meta__icon,
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="needs-review"] .doc-meta__value {
+  color: #ffd54f;
+}
+
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="draft"] .doc-meta__icon,
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="draft"] .doc-meta__value {
+  color: #64b5f6;
+}
+
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="outdated"] .doc-meta__icon,
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="outdated"] .doc-meta__value {
+  color: #ef9a9a;
+}
+
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="archived"] .doc-meta__icon,
+[data-md-color-scheme="slate"] .doc-meta__status[data-status="archived"] .doc-meta__value {
+  color: #bdbdbd;
+}
+
+/* 面板内的标签沿用主题的 .md-tags，但去掉上下留白。
+   主题规则是 `.md-typeset .md-tags:not([hidden])`（3 个类/属性），
+   这里必须同等级并靠后加载才能覆盖 padding/margin。 */
+.md-typeset .doc-meta .md-tags {
+  margin: 0;
+  padding: 0;
+  gap: 0.4rem;
+}
+
+.md-typeset .doc-meta .md-tag {
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-fg-color--lightest);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* 贡献者：按贡献度排序的胶囊 + 悬浮卡片 */
+.doc-contributors {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.doc-contributor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.05rem 0.45rem 0.05rem 0.15rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.66rem;
+  cursor: help;
+  outline: none;
+}
+
+.doc-contributor:hover,
+.doc-contributor:focus-visible {
+  border-color: var(--md-primary-fg-color);
+}
+
+.doc-contributor__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.doc-contributor__card {
   display: none;
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  bottom: calc(100% + 0.35rem);
+  min-width: 11rem;
+  max-width: min(18rem, 70vw);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.35rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  white-space: normal;
 }
 
-html.ops-mode .player-only {
-  display: none;
-}
-
-html.ops-mode .ops-only {
+.doc-contributor__card > span {
   display: block;
 }
 
-/* 顶部栏运维模式开关：与明暗切换按钮同风格（注入为 .md-header__button.md-icon） */
-button.ops-mode-toggle {
-  cursor: pointer;
-  position: relative;
-  background: none;
-  border: none;
-  color: var(--md-header-fg-color, inherit);
-  opacity: 0.75;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+.doc-contributor__card-title {
+  font-weight: 700;
 }
 
-button.ops-mode-toggle:hover {
-  opacity: 1;
-  transform: translateY(-1px);
+.doc-contributor:hover .doc-contributor__card,
+.doc-contributor:focus .doc-contributor__card,
+.doc-contributor:focus-within .doc-contributor__card {
+  display: block;
 }
 
-html.ops-mode button.ops-mode-toggle {
-  opacity: 1;
-  color: #ffab40;
+/* 页尾贡献者区块（讨论区之前） */
+.doc-contributors-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 1.2rem 0 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
 }
 
-html.ops-mode button.ops-mode-toggle::after {
-  content: "";
-  position: absolute;
-  inset: auto 0.35rem 0.3rem;
-  height: 2px;
-  background: #ff9800;
-  border-radius: 2px;
+.doc-contributors-block__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.doc-contributors-block__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.doc-contributors-block__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
 }

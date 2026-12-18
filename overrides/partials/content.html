@@ -1,0 +1,59 @@
+{#-
+  Based on Zensical UI partials/content.html.
+  Adds the page metadata panel (status / updated / tags) after the H1 and the
+  contributors block before the comments. Position and visibility can be
+  configured through project.extra.doc_meta.position and the page front
+  matter key `doc_meta`.
+-#}
+{% include "partials/actions.html" %}
+
+{% set meta_cfg = config.extra.doc_meta if config.extra.doc_meta else {} %}
+{% set meta_enabled = true if page.meta and (page.meta.doc_status or page.meta.last_verified) else false %}
+{% set meta_position = meta_cfg.position if meta_cfg.position else "top" %}
+{% if page.meta and page.meta.doc_meta is defined %}
+  {% set meta_value = page.meta.doc_meta %}
+  {% if meta_value in [false, "none"] %}
+    {% set meta_enabled = false %}
+  {% else %}
+    {% set meta_enabled = true %}
+    {% if meta_value in ["top", "bottom"] %}
+      {% set meta_position = meta_value %}
+    {% endif %}
+  {% endif %}
+{% elif meta_position == "none" %}
+  {% set meta_enabled = false %}
+{% endif %}
+{% if meta_enabled and meta_position == "none" %}
+  {% set meta_position = "top" %}
+{% endif %}
+
+{% if "\u003ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true) }}</h1>
+  {% if meta_enabled and meta_position == "top" %}
+    {% include "partials/page-meta.html" %}
+  {% endif %}
+  {{ page.content }}
+{% else %}
+  {% set parts = page.content | split("</h1>") %}
+  {% if parts | length > 1 %}
+    {{ parts[0] }}</h1>
+    {% if meta_enabled and meta_position == "top" %}
+      {% include "partials/page-meta.html" %}
+    {% endif %}
+    {{ parts[1:] | join("</h1>") }}
+  {% else %}
+    {{ page.content }}
+  {% endif %}
+{% endif %}
+
+{% if not meta_enabled %}
+  {% include "partials/tags.html" %}
+{% endif %}
+{% if meta_enabled and meta_position == "bottom" %}
+  {% include "partials/page-meta.html" %}
+{% endif %}
+{% include "partials/feedback.html" %}
+{% if meta_enabled %}
+  {% include "partials/page-contributors.html" %}
+{% endif %}
+{% include "partials/comments.html" %}

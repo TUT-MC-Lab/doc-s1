@@ -1,7 +1,7 @@
 [project]
 site_url = "https://TUT-MC-Lab.github.io/doc-s1/"
 site_name = "MC 模组服模组指南"
-site_description = "MC 模组服务器（Minecraft 1.21.1 · NeoForge）知识库：玩家向模组指南（用法、命令、键位、玩法路线）+ 顶栏 🛠 按钮原地切换的运维/维护视角（配置、备份、排错、部署）。"
+site_description = "MC 模组服务器（Minecraft 1.21.1 · NeoForge）知识库：玩法指南、模组说明与服务器机制文档。"
 site_author = "MC 模组服"
 copyright = "© 2026 MC 模组服 · 基于 <a href=\"https://zensical.org\">Zensical</a> 构建，文档内容以服务器安装的模组版本为准"
 
@@ -12,60 +12,55 @@ edit_uri = "edit/main/docs/"
 nav = [
   { "首页" = "index.md" },
   { "开始使用" = [
-    { "安装与加入游戏" = "getting-started/install.md" },
-    { "常见问题（FAQ）" = "getting-started/faq.md" },
+    { "玩法指南" = "tutorial/index.md" },
+    { "如何加入服务器" = "tutorial/install.md" },
   ] },
-  { "玩法指南" = [
-    { "玩法路线图" = "gameplay/index.md" },
-    { "传送石碑 Waystones" = "gameplay/waystones.md" },
-    { "精妙背包 Sophisticated Backpacks" = "gameplay/sophisticated-backpacks.md" },
-    { "烟花苦力怕 Creeper Firework" = "gameplay/creeper-firework.md" },
-    { "PatPat 摸摸头" = "gameplay/patpat.md" },
+  { "模组百科" = [
+    { "玩法" = [
+      { "PatPat 摸摸头" = "mods/gameplay/patpat.md" },
+      { "精妙背包 Sophisticated Backpacks" = "mods/gameplay/sophisticated-backpacks.md" },
+      { "传送石碑 Waystones" = "mods/gameplay/waystones.md" },
+      { "DashPig's Kitchen" = "mods/gameplay/dashpig's kitchen.md" },
+      { "FarmStorm" = "mods/gameplay/farmstorm.md" },
+    ] },
+    { "机制" = [
+      { "烟花苦力怕 Creeper Firework" = "mods/mechanism/creeper-firework.md" },
+      { "saddlebackport 鞍的配方" = "mods/mechanism/saddlebackport.md" },
+    ] },
+    { "科技" = [
+      { "机械动力 Create" = "mods/tech/create.md" },
+      { "机械动力：航空学 Create: Aeronautics" = "mods/tech/aeronautics.md" },
+    ] },
+    { "工具" = [
+      { "JEI 配方查看" = "mods/tools/jei.md" },
+      { "玉 Jade 信息显示" = "mods/tools/jade.md" },
+      { "待办列表 TodoList" = "mods/tools/todolist.md" },
+      { "What Are They Up To" = "mods/tools/what-are-they-up-to.md" },
+      { "WAY: Where Are You?" = "mods/tools/WAY：where are you？.md" },
+      { "储物抽屉 Storage Drawers" = "mods/tools/storage-drawers.md" },
+      { "床单 BedSheet" = "mods/tools/bedsheet.md" },
+      { "垃圾槽 TrashSlot" = "mods/tools/trashslot.md" },
+    ] },
+    { "界面 UI" = [
+      { "Chat Heads 聊天头像" = "mods/UI/chat-heads.md" },
+    ] },
   ] },
-  { "辅助工具" = [
-    { "JEI 配方查看" = "tools/jei.md" },
-    { "玉 Jade 信息显示" = "tools/jade.md" },
-    { "待办列表 TodoList" = "tools/todolist.md" },
-    { "What Are They Up To" = "tools/what-are-they-up-to.md" },
-    { "Chat Heads 聊天头像" = "tools/chat-heads.md" },
-    { "WAY: Where Are You?" = "tools/way.md" },
-    { "储物抽屉 Storage Drawers" = "tools/storage-drawers.md" },
-    { "床单 BedSheet（假人）" = "tools/bedsheet.md" },
-    { "垃圾槽 TrashSlot" = "tools/trashslot.md" },
-  ] },
-  { "科技" = [
-    { "机械动力 Create" = "tech/create.md" },
-    { "专题：第一条自动化生产线" = "tech/first-line.md" },
-    { "机械动力：航空学 Create Aeronautics" = "tech/aeronautics.md" },
-  ] },
-  { "服务器机制" = [
-    { "总览" = "server/index.md" },
-    { "命令速查" = "server/commands.md" },
-    { "默认键位速查" = "server/keybindings.md" },
-    { "特殊配方与规则" = "server/custom-recipes.md" },
-    { "服务器规则" = "server/rules.md" },
-    { "配置说明" = "server/configuration.md" },
-    { "模组管理" = "server/mod-management.md" },
-    { "备份与恢复" = "server/backup.md" },
-    { "故障排查" = "server/troubleshooting.md" },
-    { "权限管理" = "server/permissions.md" },
-    { "部署与发布" = "server/deployment.md" },
-  ] },
-  { "速查资料" = [
+  { "参考" = [
     { "完整模组一览" = "reference/mod-list.md" },
     { "前置与依赖关系" = "reference/dependencies.md" },
     { "术语表" = "reference/glossary.md" },
-    { "其他模组" = [
-      { "saddlebackport 鞍配方回归" = "other/saddlebackport.md" },
-      { "tut-core 服务器管理" = "other/tut-core.md" },
-    ] },
+    { "常见问题（FAQ）" = "reference/faq.md" },
+    { "已知问题" = "reference/bug.md" },
   ] },
-  { "更新日志" = "changelog/index.md" },
-  { "参与贡献" = "contribute/index.md" },
+  { "更新日志" = [
+    { "文档更新日志" = "else/changelog/log-doc.md" },
+    { "整合包版本日志" = "else/changelog/log-modpackversion.md" },
+  ] },
+  { "参与贡献" = "else/contribute/index.md" },
 ]
 
 extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["javascripts/ops-toggle.js", "javascripts/giscus-theme.js"]
+extra_javascript = ["javascripts/giscus-theme.js"]
 
 [project.theme]
 logo = "assets/logo.png"
@@ -119,6 +114,38 @@ toggle.name = "切换到跟随系统"
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/TUT-MC-Lab/doc-s1"
+
+# 页面元信息面板（页首/页尾）中状态的中文映射
+[project.extra.doc_status]
+verified = "已核对"
+needs-review = "待复核"
+draft = "草稿"
+outdated = "已过期"
+archived = "已归档"
+
+# 页面元信息面板的全局默认位置：top（标题下）| bottom（正文末尾）| none（关闭）
+# 单页可在 Front Matter 用 doc_meta 覆盖，例如 doc_meta: bottom / doc_meta: false
+[project.extra.doc_meta]
+position = "top"
+
+# 页面标签（可被搜索筛选；模板里通过 tags 变量读取）
+[project.plugins.tags]
+
+# 从 Git 历史/blame 计算本页贡献者与贡献占比（需要 zensical >= 0.1.5）
+[project.plugins.git-authors]
+enabled = true
+enabled_on_serve = true
+show_contribution = true
+sort_authors_by = "contribution"
+show_email_address = false
+ignore_authors = ["not.committed.yet"]
+
+# 从 Git 历史生成本页最后更新日期（需要 zensical >= 0.1.3）
+[project.plugins.git-revision-date-localized]
+type = "date"
+locale = "zh"
+timezone = "Asia/Shanghai"
+fallback_to_build_date = false
 
 [project.markdown_extensions]
 abbr = {}
