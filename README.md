@@ -1,7 +1,7 @@
 ## 简介
 - 基于 [Zensical](https://github.com/zensical/zensical) 构建的 **MC 服务器文档**。
 - 用于[TUT-MC-Lab](https://github.com/TUT-MC-Lab)的自建服务器（加入QQ群获取服务器地址：1094499030）
-	- ![150](docs/assets/QQ-QRcode.jpg)
+	- <img src="docs/assets/QQ-QRcode.jpg" alt="QQ群二维码" width="150">
 
 ## 参考
 
